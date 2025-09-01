@@ -1,0 +1,71 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0744ea, #9c08e1); /* Blue background */
+    color: #333;
+}
+.form-container {
+    background: #1a1f2b;
+    color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 500px;
+    margin: auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    font-family: Arial, sans-serif;
+}
+
+.form-container label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    color: #f1c40f;
+}
+
+.form-container input, 
+.form-container select, 
+.form-container textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 8px;
+    background: #2c3444;
+    color: #fff;
+}
+
+.form-container button {
+    background: #f39c12;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 16px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.form-container button:hover {
+    background: #e67e22;
+}
+
+/* Profile picture preview */
+.profile-preview {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-preview img {
+    max-width: 120px;
+    max-height: 120px;
+    border-radius: 50%;
+    border: 2px solid #f39c12;
+    object-fit: cover;
+}

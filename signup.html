@@ -1,0 +1,95 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quick Terms & Conditions — Currency Exchange Signup</title>
+  <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+</head>
+<body style="background: linear-gradient(135deg, #0744ea, #9c08e1);">
+  <main class="page">
+    <div class="card">
+      <header>
+        <div class="logo">FX</div>
+        <div>
+          <h1>Quick Terms &amp; Conditions</h1>
+          <p class="lead">Short summary of the full Terms &amp; Conditions for our currency exchange service.</p>
+        </div>
+      </header>
+      <section aria-labelledby="quick-terms">
+        <div id="quick-terms" class="terms-area" tabindex="0">
+          <h2 class="term-title">Summary</h2>
+          <p class="small">By using our service you confirm you are 18+ and accept the full Terms &amp; Conditions. Below are the main points:</p>
+          <h3 class="term-title">How it works</h3>
+          <ul>
+            <li>We exchange supported currencies at the rate shown when you confirm.</li>
+            <li>Rates vary with the market and may change until you confirm the transaction.</li>
+            <li>Fees (if any) are shown before you complete the exchange.</li>
+          </ul>
+          <h3 class="term-title">Your responsibilities</h3>
+          <ul>
+            <li>Provide accurate personal information and compliant documentation when requested (KYC).</li>
+            <li>Do not use the service for illegal activities (e.g., money laundering, fraud).</li>
+          </ul>
+          <h3 class="term-title">Risk &amp; Liability</h3>
+          <ul>
+            <li>Currency values can fluctuate — we do not guarantee profit or rate stability.</li>
+            <li>We are not liable for indirect or consequential losses beyond fees paid (see full Terms).</li>
+          </ul>
+          <p class="small">For the complete legal Terms &amp; Conditions, including privacy, dispute resolution and governing law, open the full version below.</p>
+        </div>
+        <div class="controls" style="margin-top:14px">
+          <label style="display:flex;align-items:center;gap:10px">
+            <input id="agree" type="checkbox" aria-describedby="agree-desc">
+            <span id="agree-desc">I have read and agree to the <a class="link" href="#full-terms" id="view-full">full Terms &amp; Conditions</a>.</span>
+          </label>
+          <button id="accept" class="accept-btn" disabled>Accept & Continue</button>
+        </div>
+      </section>
+    </div>
+    {% if error %}
+      <div style="color: red;">{{ error }}</div>
+    {% endif %}
+    <form id="signup-form" class="card" method="POST">
+      {% csrf_token %}
+      <h2>Create Your Account</h2>
+
+      <label for="username">Username:</label>
+      <input type="text" name="username" placeholder="Username" required>
+      <br>
+
+      <label for="email">Email:</label>
+      <input type="email" name="email" placeholder="Email Address" required>
+        <br>
+
+      <label for="password">Password</label>
+      <input type="password" name="password" placeholder="Password" required>
+        <br>
+
+      <label for="password2">Confirm Password:</label>
+      <input type="password" name="password2" placeholder="Confirm Password" required>
+      <br>
+      <button type="submit" class="submit-btn">Sign Up</button>
+      <p>Already have an account?<a href="login">Login</a></p>
+    </form>
+  </main>
+  <script>
+    const agree = document.getElementById('agree');
+    const accept = document.getElementById('accept');
+    const form = document.getElementById('signup-form');
+    const view = document.getElementById('view-full');
+    agree.addEventListener('change', ()=>{ accept.disabled = !agree.checked; });
+    accept.addEventListener('click', ()=>{
+      accept.textContent = 'Accepted';
+      accept.disabled = true;
+      agree.disabled = true;
+      form.style.display = 'flex';
+    });
+    view.addEventListener('click', (e)=>{
+      e.preventDefault();
+      document.getElementById('full-terms').scrollIntoView({behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>

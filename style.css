@@ -1,0 +1,225 @@
+/* Reset */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0a4fa3; /* Blue background */
+    color: #333;
+}
+
+header {
+    background-color: #064478;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo (Kenya flag + globe placeholder) */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    height: 32px;
+    width: 32px;
+}
+
+.logo span {
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+nav {
+    font-size: 0.9rem;
+}
+
+nav button {
+    background: #f36f25; /* Orange accent */
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+nav button:hover {
+    background: #e05a00;
+}
+
+main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+/* Clock section */
+.clock-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1000px;
+}
+.clock-container {
+    text-align: center;
+    background: #2d2d44;
+    padding: 20px 40px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4);
+    width: 200px;
+}
+.city {
+    color: gold;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.date {
+    font-size: 16px;
+    color: #a5a5c3;
+}
+.clock {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px #00ffea, 0 0 10px #00ffea, 0 0 20px #00ffea;
+    animation: glow 1.5sec ease-in-out infinite alternate;
+}
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px #00ffea, 0 0 10px #00ffea, 0 0 20px #00ffea;
+    }
+    to {
+        text-shadow: 0 0 10px #00ffea, 0 0 20px #00ffea, 0 0 30px #00ffea;
+    }
+}
+/* Live rates section */
+.rates {
+    background: white;
+    border-radius: 10px;
+    padding: 15px 20px;
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    font-weight: 600;
+    color: #0a4fa3;
+    box-shadow: 0 0 10px rgb(0 0 0 / 0.1);
+    flex-wrap: wrap;
+}
+
+.rate-item {
+    min-width: 120px;
+}
+
+/* Transaction form */
+.transaction-form {
+    margin-top: 30px;
+    background: white;
+    border-radius: 10px;
+    padding: 25px 30px;
+    box-shadow: 0 0 15px rgb(0 0 0 / 0.1);
+}
+
+.transaction-form h2 {
+    color: #0a4fa3;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.transaction-form label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: 600;
+    color: #064478;
+}
+
+.transaction-form select,
+.transaction-form input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.8px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.transaction-form select:focus,
+.transaction-form input[type="number"]:focus {
+    border-color: #0a4fa3;
+}
+
+.discount-info {
+    margin-top: 10px;
+    font-weight: 600;
+    color: #f36f25;
+}
+
+.transaction-form button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 14px 0;
+    background: #0a4fa3;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.transaction-form button:hover {
+    background: #064478;
+}
+
+/* Transactions history */
+.history {
+    margin-top: 40px;
+    background: white;
+    border-radius: 10px;
+    padding: 20px 25px;
+    box-shadow: 0 0 10px rgb(0 0 0 / 0.1);
+}
+
+.history h2 {
+    color: #0a4fa3;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #0a4fa3;
+    color: white;
+}
+
+th, td {
+    padding: 10px 15px;
+    text-align: left;
+}
+
+tbody tr:nth-child(even) {
+    background: #f4f8fc;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .rates {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+}

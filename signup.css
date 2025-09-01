@@ -1,0 +1,28 @@
+:root{
+    --green:#1f8f4a;
+    --orange:#ff7a18;
+    --bg:#0744ea;
+    --card:#ffffff;
+    --muted:#6b7280;
+    --max-width:720px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+body{margin:0;background:var(--orange);color:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+.page{width:100%;max-width:var(--max-width)}
+.card{background:var(--card);border-radius:12px;box-shadow:0 6px 24px rgba(15,23,42,0.06);padding:20px;margin-bottom:20px}
+header{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--green),var(--orange));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+h1{font-size:18px;margin:0}
+p.lead{color:var(--muted);margin:8px 0 16px}
+.terms-area{border:1px solid #e6eef6;border-radius:8px;padding:12px;background:#fcfeff;max-height:320px;overflow:auto}
+.term-title{font-weight:600;margin-top:0}
+ul{margin:8px 0 16px;padding-left:1.2rem}
+.controls{display:flex;align-items:center;gap:12px;margin-top:12px}
+.accept-btn{background:var(--green);border:none;color:white;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+.accept-btn:disabled{opacity:.5;cursor:not-allowed}
+.link{color:var(--green);text-decoration:none;font-weight:600}
+.small{font-size:13px;color:var(--muted)}
+form{display:none;flex-direction:column;gap:12px;margin-top:20px}
+input[type="text"],input[type="email"],input[type="password"]{padding:10px;border:1px solid #ccc;border-radius:6px;font-size:14px}
+button.submit-btn{background:var(--orange);border:none;color:white;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+@media (max-width:520px){.page{padding:0 6px}.card{padding:14px}.terms-area{max-height:260px}}
